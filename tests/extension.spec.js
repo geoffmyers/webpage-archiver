@@ -646,13 +646,16 @@ test.describe('Extension Loading in Browser', () => {
       if (typeof turndownPluginGfm !== 'undefined' && turndownPluginGfm.gfm) {
         turndown.use(turndownPluginGfm.gfm);
       }
-      return turndown.turndown(document.body.innerHTML);
+      // Fixed HTML: the live example.com changes, and this tests the converter.
+      return turndown.turndown(
+        '<h1>Example Domain</h1><p>For use in <a href="https://example.com/docs">documents</a>.</p>'
+      );
     });
 
     expect(markdown).toBeTruthy();
     expect(markdown.length).toBeGreaterThan(10);
-    // example.com has an h1 and a link
-    expect(markdown).toContain('Example Domain');
+    expect(markdown).toContain('# Example Domain');
+    expect(markdown).toContain('[documents](https://example.com/docs)');
 
     await page.close();
   });

@@ -21,7 +21,7 @@ Every push and pull request runs these checks in GitHub Actions
 ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)), and every release has passed them.
 To run one yourself, use the same commands from the directory shown.
 
-**build and test** (Node.js 22 with Playwright's Chromium, under a virtual display, from the repository root):
+**build and test** (Node.js 26 with Playwright 1.66's Chromium, under a virtual display, from the repository root):
 
 ```bash
 npm ci

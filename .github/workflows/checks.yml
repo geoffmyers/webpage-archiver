@@ -16,7 +16,7 @@ jobs:
   build-and-test:
     name: build and test
     runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.58.2-noble
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
     timeout-minutes: 20
     defaults:
       run:

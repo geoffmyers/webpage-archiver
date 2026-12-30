@@ -194,6 +194,10 @@ profile.
   PDF. The results list says so when it happens.
 - **Restricted pages** such as `chrome://` pages and the Chrome Web Store cannot
   be captured, because Chrome does not let extensions run scripts there.
+- **Not available in Safari.** Safari has no `chrome.debugger` or
+  `chrome.downloads` (Apple's `safari-web-extension-packager` flags both), and
+  the capture depends on them, so a converted build would not work. Use Chrome or Brave. (Checked 2026-11-29 when Safari became the default
+  browser.)
 
 ## Architecture
 
